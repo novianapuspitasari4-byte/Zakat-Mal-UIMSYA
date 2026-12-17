@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mizan – Timbangan Zakat Mal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#fbfaf4;--bg2:#e8f2e9;--card:#ffffff;--ink:#06291b;--muted:#4f6b5b;--line:rgba(6,41,27,.16);
+  --gold:#855e0c;--on-gold:#fff;--accent:#0b6b3a;--stars:0;--glow:rgba(224,172,60,.28);--beam:#06291b;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg1:#06291b;--bg2:#135c38;--card:#0d3a28;--ink:#fbfaf4;--muted:#a9c7b6;--line:rgba(255,255,255,.14);--gold:#e0ac3c;--on-gold:#06291b;--accent:#4cc98a;--stars:1;--glow:rgba(224,172,60,.3);--beam:#e0ac3c;}}
+:root[data-theme="dark"]{--bg1:#06291b;--bg2:#135c38;--card:#0d3a28;--ink:#fbfaf4;--muted:#a9c7b6;--line:rgba(255,255,255,.14);--gold:#e0ac3c;--on-gold:#06291b;--accent:#4cc98a;--stars:1;--glow:rgba(224,172,60,.3);--beam:#e0ac3c;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg1) linear-gradient(160deg,var(--bg1),var(--bg2)) fixed}
+.serif,h2,.brand b,.bigin input,.num{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif}
+.sky{position:fixed;inset:0;pointer-events:none;opacity:var(--stars);transition:opacity .5s;
+  background-image:radial-gradient(1.6px 1.6px at 30px 40px,#fff,transparent),radial-gradient(1.2px 1.2px at 120px 90px,#d5eadd,transparent),radial-gradient(1.8px 1.8px at 180px 20px,#ffe8a8,transparent),radial-gradient(1px 1px at 70px 150px,#fff,transparent);
+  background-size:210px 190px;animation:tw 5s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:calc(var(--stars)*.45)}to{opacity:var(--stars)}}
+.app{position:relative;max-width:860px;margin:0 auto;padding:22px 18px 120px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:40px;height:40px}
+.brand b{font-size:30px;line-height:1;letter-spacing:.02em;display:block}
+.brand small{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.theme{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:8px 15px;font:500 13px inherit;font-family:inherit;cursor:pointer}
+
+.dots{display:flex;align-items:center;margin:30px 0 18px}
+.dot{flex:none;display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--muted);font:500 12px inherit;font-family:inherit;cursor:pointer;padding:0}
+.dot i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:600;border:1.5px solid var(--line);transition:.3s}
+.dot.on{color:var(--ink)}.dot.on i{background:var(--gold);border-color:var(--gold);color:var(--on-gold);box-shadow:0 0 0 6px var(--glow)}
+.dot.done i{border-color:var(--gold);color:var(--gold)}
+.dots .ln{flex:1;height:1.5px;background:var(--line);margin:0 10px;min-width:12px}
+@media(max-width:560px){.dot span{display:none}}
+
+.stage{background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:30px;padding:clamp(22px,5vw,46px);box-shadow:0 30px 70px -30px rgba(0,0,0,.45);min-height:420px}
+.step{display:none}
+.step.on{display:block;animation:in .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.kick{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h2{font-size:clamp(34px,6.5vw,56px);line-height:1.02;margin:10px 0 10px;font-weight:700}
+h2 em{color:var(--gold);font-weight:500}
+.lead{color:var(--muted);max-width:34em;margin:0 0 26px}
+
+.bigin{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--gold);padding-bottom:6px;margin:10px 0 18px;max-width:560px}
+.bigin i{font-style:normal;font-size:22px;color:var(--gold);font-weight:600;font-family:Outfit,sans-serif}
+.bigin input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-size:clamp(40px,9vw,72px);font-weight:700;outline:0;padding:0;width:100%}
+.hint{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:13px;color:var(--muted)}
+.tag b{color:var(--gold)}
+
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.tile{position:relative;border:1.5px solid var(--line);border-radius:20px;padding:16px;background:color-mix(in srgb,var(--card) 60%,transparent);transition:.25s}
+.tile:focus-within{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 14px 30px -14px var(--glow)}
+.tile.fill{border-color:var(--gold);background:linear-gradient(160deg,var(--glow),transparent 70%)}
+.tile .ic{font-size:26px;display:block;margin-bottom:6px}
+.tile b{font-size:15px;display:block;font-weight:600}
+.tile small{display:block;color:var(--muted);font-size:12px;min-height:30px;line-height:1.3}
+.fld{display:flex;align-items:center;gap:8px;border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.fld i{font-style:normal;font-size:12px;color:var(--gold);font-weight:600}
+.fld input{flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--ink);text-align:right;font:500 18px inherit;font-family:inherit;outline:0}
+
+.sw{display:flex;align-items:center;gap:14px;cursor:pointer;margin-top:10px}
+.sw input{display:none}
+.sw .t{width:56px;height:32px;border-radius:99px;background:var(--line);position:relative;transition:.25s;flex:none}
+.sw .t::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.sw input:checked+.t{background:var(--gold)}.sw input:checked+.t::after{left:28px}
+
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.btn{border:0;border-radius:99px;padding:14px 26px;font:600 15px inherit;font-family:inherit;cursor:pointer;transition:.2s}
+.btn.p{background:var(--gold);color:var(--on-gold);box-shadow:0 10px 26px -10px var(--glow)}.btn.p:hover{transform:translateY(-2px)}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.g:hover{border-color:var(--gold)}
+.nav .sp{flex:1}
+
+/* hasil */
+.scalebox{max-width:460px;margin:0 auto}
+.scalebox svg{width:100%;height:auto;overflow:visible}
+.res{text-align:center}
+.res h2{margin-top:0}
+.zk{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(44px,10vw,76px);font-weight:700;color:var(--gold);line-height:1;margin:14px 0 4px;word-break:break-word}
+.zl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:24px 0 8px;text-align:left}
+.sum div{border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.sum dt{font-size:12px;color:var(--muted)}.sum dd{margin:2px 0 0;font-weight:600;font-size:16px;word-break:break-word}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+
+.live{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--gold);border-radius:99px;padding:10px 22px;box-shadow:0 14px 40px -12px rgba(0,0,0,.5);font-size:13px;max-width:calc(100% - 24px);transition:.3s}
+.live.off{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+.live span{color:var(--muted)}.live b{color:var(--gold);font-size:15px}
+.toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translate(-50%,-30px);background:var(--gold);color:var(--on-gold);padding:10px 20px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:10}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.note{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+.tb{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.coins{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+.coin{position:absolute;top:-60px;width:34px;height:34px;perspective:220px;animation:fall var(--d) cubic-bezier(.35,.05,.6,1) var(--w) forwards}
+.coin i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6bd,#e0ac3c 55%,#9a7420);box-shadow:inset 0 0 0 4px rgba(255,255,255,.28),inset 0 0 0 7px rgba(120,60,0,.35),0 4px 10px rgba(0,0,0,.35);animation:spin .7s linear infinite}
+@keyframes fall{to{transform:translateY(calc(100vh + 120px)) rotate(var(--r))}}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.top .brand{margin-left:52px}.brand>svg{display:none}.btn.p,.dot.on i,.toast{background:#e0ac3c;color:#06291b}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#06291b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+</head>
+<body>
+<div class="sky"></div>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="m"><rect width="100" height="100" fill="#fff"/><circle cx="64" cy="40" r="34" fill="#000"/></mask></defs><circle cx="50" cy="50" r="40" fill="#e0ac3c" mask="url(#m)"/><path d="M78 18l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#e0ac3c"/></svg>
+      <div><b>Mizan</b><small>Timbangan Zakat Mal</small></div>
+    </div>
+    <div class="tb"><button class="theme" id="snd" type="button">Suara: nyala</button><button class="theme" id="theme" type="button">Mode gelap</button></div>
+  </header>
+
+  <nav class="dots" id="dots"></nav>
+
+  <section class="stage">
+    <div class="step on">
+      <span class="kick">Langkah 1</span>
+      <h2>Mulai dari <em>harga emas</em> hari ini.</h2>
+      <p class="lead">Nisab zakat mal setara 85 gram emas. Cek harga terbaru, misalnya di situs Antam, lalu tulis di bawah.</p>
+      <div class="bigin"><i>Rp</i><input id="f_harga" inputmode="decimal" autocomplete="off" placeholder="0" data-dec="0"></div>
+      <div class="hint"><span class="tag">per gram</span><span class="tag">nisab <b>85 g</b></span><span class="tag">kadar <b>2,5%</b></span></div>
+    </div>
+
+    <div class="step">
+      <span class="kick">Langkah 2</span>
+      <h2>Apa saja <em>harta</em> Anda?</h2>
+      <p class="lead">Isi kotak yang Anda miliki. Yang tidak ada, lewati saja.</p>
+      <div class="tiles" id="tiles"></div>
+    </div>
+
+    <div class="step">
+      <span class="kick">Langkah 3</span>
+      <h2>Ada <em>hutang</em> jatuh tempo?</h2>
+      <p class="lead">Hutang yang harus dibayar dalam waktu dekat dikurangkan dari total harta.</p>
+      <div class="bigin"><i>Rp</i><input id="f_hutang" inputmode="decimal" autocomplete="off" placeholder="0" data-dec="0"></div>
+      <label class="sw"><input type="checkbox" id="haul" checked><span class="t"></span><span>Harta sudah dimiliki penuh selama 1 tahun (haul)</span></label>
+    </div>
+
+    <div class="step res">
+      <span class="kick">Hasil timbangan</span>
+      <h2 id="rh">Menimbang…</h2>
+      <div class="scalebox">
+        <svg viewBox="0 0 440 340" role="img" aria-label="Timbangan harta bersih melawan nisab">
+          <path d="M150 322h140l-18-18h-104z" fill="var(--gold)" opacity=".85"/>
+          <rect x="214" y="70" width="12" height="236" rx="6" fill="var(--gold)"/>
+          <line id="beam" x1="80" y1="70" x2="360" y2="70" stroke="var(--beam)" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="220" cy="70" r="13" fill="var(--gold)"/><circle cx="220" cy="70" r="5" fill="var(--bg1)"/>
+          <g id="pl">
+            <line x1="0" y1="0" x2="-55" y2="105" stroke="var(--muted)"/><line x1="0" y1="0" x2="55" y2="105" stroke="var(--muted)"/>
+            <path d="M-62 105H62Q55 153 0 153Q-55 153-62 105Z" fill="var(--gold)"/>
+            <text y="178" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="Outfit,sans-serif">Harta bersih</text>
+            <text id="tl" y="198" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="600" font-family="Outfit,sans-serif">Rp 0</text>
+          </g>
+          <g id="pr">
+            <line x1="0" y1="0" x2="-55" y2="105" stroke="var(--muted)"/><line x1="0" y1="0" x2="55" y2="105" stroke="var(--muted)"/>
+            <path d="M-62 105H62Q55 153 0 153Q-55 153-62 105Z" fill="var(--accent)"/>
+            <text y="178" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="Outfit,sans-serif">Nisab (85 g emas)</text>
+            <text id="tr" y="198" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="600" font-family="Outfit,sans-serif">-</text>
+          </g>
+        </svg>
+      </div>
+      <div class="zl">Zakat yang harus dibayar</div>
+      <div class="zk" id="zakat">Rp 0</div>
+      <p class="lead" id="rs" style="margin:6px auto 0"></p>
+      <dl class="sum">
+        <div><dt>Total harta</dt><dd id="s_total">Rp 0</dd></div>
+        <div><dt>Hutang</dt><dd id="s_hutang">Rp 0</dd></div>
+        <div><dt>Harta bersih</dt><dd id="s_bersih">Rp 0</dd></div>
+        <div><dt>Haul 1 tahun</dt><dd id="s_haul">Ya</dd></div>
+      </dl>
+      <div class="acts">
+        <button class="btn p" id="copy" type="button">Salin ringkasan</button>
+        <button class="btn g" id="reset" type="button">Hitung ulang</button>
+      </div>
+    </div>
+
+    <div class="nav" id="nav">
+      <button class="btn g" id="back" type="button">Kembali</button>
+      <span class="sp"></span>
+      <button class="btn p" id="next" type="button">Lanjut</button>
+    </div>
+  </section>
+  <p class="note">Hasil berupa perkiraan. Untuk kasus khusus, konsultasikan dengan amil atau ulama setempat.</p>
+</div>
+
+<div class="live" id="live"><span>Harta bersih</span><b id="l_b">Rp 0</b><span>Zakat</span><b id="l_z">Rp 0</b></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var NISAB_GRAM=85,TARIF=0.025;
+var HARTA=[
+ {id:"tunai",l:"Uang tunai",h:"Di dompet atau di rumah",i:"💵",u:"Rp"},
+ {id:"tabungan",l:"Tabungan / deposito",h:"Saldo semua rekening",i:"🏦",u:"Rp"},
+ {id:"emas",l:"Emas & perak",h:"Dalam gram, dinilai dengan harga emas",i:"🪙",u:"gram"},
+ {id:"investasi",l:"Saham / investasi",h:"Saham, reksadana, kripto",i:"📈",u:"Rp"},
+ {id:"piutang",l:"Piutang lancar",h:"Yang pasti akan dibayar",i:"🤝",u:"Rp"},
+ {id:"dagang",l:"Aset perdagangan",h:"Stok barang dagangan",i:"🛍️",u:"Rp"},
+ {id:"lainnya",l:"Harta produktif lain",h:"Hasil usaha, sewa, dll.",i:"🌾",u:"Rp"}
+];
+var $=function(id){return document.getElementById(id)};
+$("tiles").innerHTML=HARTA.map(function(f){
+  return '<div class="tile"><span class="ic">'+f.i+'</span><b>'+f.l+'</b><small>'+f.h+'</small><div class="fld"><i>'+f.u+'</i><input inputmode="decimal" autocomplete="off" placeholder="0" id="f_'+f.id+'" data-dec="'+(f.u==="gram"?1:0)+'"></div></div>'}).join("");
+
+var STEPS=["Harga emas","Harta","Hutang","Hasil"],cur=0;
+$("dots").innerHTML=STEPS.map(function(s,i){return (i?'<span class="ln"></span>':'')+'<button class="dot" type="button" data-i="'+i+'"><i>'+(i+1)+'</i><span>'+s+'</span></button>'}).join("");
+
+function rp(n){return "Rp "+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+function num(id){var v=$("f_"+id).value.replace(/\./g,"").replace(",",".");var n=parseFloat(v);return isNaN(n)||n<0?0:n}
+function fmt(el){
+  var dec=el.dataset.dec==="1",re=dec?/[\d,]/g:/\d/g,v=el.value,pos=el.selectionStart||0,before=(v.slice(0,pos).match(re)||[]).length;
+  var clean=v.replace(dec?/[^\d,]/g:/[^\d]/g,"");
+  if(dec){var k=clean.indexOf(",");if(k>-1)clean=clean.slice(0,k+1)+clean.slice(k+1).replace(/,/g,"")}
+  var p=clean.split(","),a=p[0].replace(/^0+(?=\d)/,"").replace(/\B(?=(\d{3})+(?!\d))/g,".");
+  var out=p.length>1?a+","+p[1]:a;el.value=out;
+  var c=0,i=0;for(;i<out.length&&c<before;i++){if(dec?/[\d,]/.test(out[i]):/\d/.test(out[i]))c++}
+  try{el.setSelectionRange(i,i)}catch(e){}
+}
+
+/* timbangan */
+var th=0,target=0,sraf;
+function draw(a){
+  var r=a*Math.PI/180,dx=140*Math.cos(r),dy=140*Math.sin(r),b=$("beam");
+  b.setAttribute("x1",220-dx);b.setAttribute("y1",70+dy);b.setAttribute("x2",220+dx);b.setAttribute("y2",70-dy);
+  $("pl").setAttribute("transform","translate("+(220-dx)+","+(70+dy)+")");
+  $("pr").setAttribute("transform","translate("+(220+dx)+","+(70-dy)+")");
+}
+function swing(){
+  cancelAnimationFrame(sraf);
+  (function s(){th+=(target-th)*0.06;draw(th);if(Math.abs(target-th)>0.04)sraf=requestAnimationFrame(s)})();
+}
+draw(0);
+
+/* hasil */
+var shown=0,zraf,last=null;
+function animZ(to){
+  cancelAnimationFrame(zraf);var from=shown,t0=performance.now();
+  (function s(t){var p=Math.min((t-t0)/900,1),e=1-Math.pow(1-p,3);shown=from+(to-from)*e;$("zakat").textContent=rp(shown);if(p<1)zraf=requestAnimationFrame(s)})(t0);
+}
+function calc(){
+  var harga=num("harga"),hutang=num("hutang"),haul=$("haul").checked,total=0;
+  HARTA.forEach(function(f){var v=num(f.id);total+=f.u==="gram"?v*harga:v});
+  var bersih=total-hutang,nisab=NISAB_GRAM*harga,wajib=haul&&harga>0&&bersih>=nisab;
+  last={harga:harga,total:total,hutang:hutang,bersih:bersih,nisab:nisab,haul:haul,wajib:wajib,zakat:wajib?bersih*TARIF:0};
+  $("l_b").textContent=rp(bersih);$("l_z").textContent=rp(last.zakat);
+  HARTA.forEach(function(f){$("f_"+f.id).closest(".tile").classList.toggle("fill",num(f.id)>0)});
+}
+function showResult(){
+  var d=last;
+  $("s_total").textContent=rp(d.total);$("s_hutang").textContent=rp(d.hutang);$("s_bersih").textContent=rp(d.bersih);
+  $("s_haul").textContent=d.haul?"Terpenuhi":"Belum";$("tl").textContent=rp(Math.max(d.bersih,0));$("tr").textContent=d.harga>0?rp(d.nisab):"-";
+  var h,s;
+  if(d.harga<=0){h="Isi harga emas dulu.";s="Tanpa harga emas, nisab belum bisa dihitung."}
+  else if(!d.haul){h="Belum <em>wajib</em>.";s="Harta belum dimiliki selama satu tahun penuh (haul)."}
+  else if(d.bersih<d.nisab){h="Belum <em>mencapai</em> nisab.";s="Harta bersih masih di bawah nisab, jadi belum wajib zakat mal. Bersedekah tetap dianjurkan."}
+  else{h="Harta Anda <em>melampaui</em> nisab.";s="Zakat sebesar 2,5% dari harta bersih wajib ditunaikan."}
+  $("rh").innerHTML=h;$("rs").textContent=s;
+  var diff=d.harga>0?(d.bersih-d.nisab)/Math.max(d.bersih,d.nisab,1):0;
+  th=0;draw(0);target=Math.max(-16,Math.min(16,diff*40));setTimeout(swing,350);
+  shown=0;animZ(d.zakat);
+  if(d.harga>0){if(d.wajib){setTimeout(function(){rain(36);sChime()},500)}else sSoft()}
+}
+
+/* navigasi */
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("on");setTimeout(function(){el.classList.remove("on")},1900)}
+function go(n){
+  if(n>0&&cur===0&&num("harga")<=0){toast("Isi harga emas dulu ya");return}
+  sClick();cur=n;calc();
+  document.querySelectorAll(".step").forEach(function(s,i){s.classList.toggle("on",i===n)});
+  document.querySelectorAll(".dot").forEach(function(d,i){d.classList.toggle("on",i===n);d.classList.toggle("done",i<n)});
+  $("back").style.visibility=n>0?"visible":"hidden";
+  $("next").style.display=n<3?"":"none";$("nav").style.display=n<3?"flex":"none";
+  $("next").textContent=n===2?"Timbang zakat":"Lanjut";
+  $("live").classList.toggle("off",n===3||n===0);
+  if(n===3)showResult();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("next").onclick=function(){go(cur+1)};
+$("back").onclick=function(){go(cur-1)};
+$("dots").onclick=function(e){var b=e.target.closest(".dot");if(b)go(+b.dataset.i)};
+$("reset").onclick=function(){document.querySelectorAll("input[data-dec]").forEach(function(i){i.value=""});$("haul").checked=true;go(0)};
+document.addEventListener("input",function(e){if(e.target.matches("input[data-dec]")){fmt(e.target);calc()}});
+$("haul").onchange=calc;
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&cur<3&&e.target.matches("input[data-dec]"))go(cur+1)});
+
+$("copy").onclick=function(){
+  var d=last,t="PERHITUNGAN ZAKAT MAL\nHarga emas/gram: "+rp(d.harga)+"\nTotal harta: "+rp(d.total)+"\nHutang: "+rp(d.hutang)+"\nHarta bersih: "+rp(d.bersih)+"\nNisab (85 g emas): "+rp(d.nisab)+"\nHaul 1 tahun: "+(d.haul?"Ya":"Belum")+"\nStatus: "+(d.wajib?"WAJIB ZAKAT":"Belum wajib zakat")+"\nZAKAT (2,5%): "+rp(d.zakat);
+  function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();toast("Ringkasan disalin")}
+  try{navigator.clipboard.writeText(t).then(function(){toast("Ringkasan disalin")},fb)}catch(e){fb()}
+};
+
+/* tema */
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);$("theme").textContent=t==="dark"?"Mode terang":"Mode gelap";try{localStorage.setItem("mizan-theme",t)}catch(e){}}
+(function(){var t=null;try{t=localStorage.getItem("mizan-theme")}catch(e){}
+  if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";
+  if(t)setTheme(t)})();
+$("theme").onclick=function(){var a=document.documentElement.getAttribute("data-theme");var dark=a==="dark"||(!a&&matchMedia("(prefers-color-scheme: dark)").matches);setTheme(dark?"light":"dark")};
+/* suara (Web Audio, tanpa file) */
+var AC=null,muted=false,ready=false;
+["pointerdown","keydown"].forEach(function(ev){addEventListener(ev,function(){ready=true},{once:true})});
+try{muted=localStorage.getItem("mizan-mute")==="1"}catch(e){}
+function tone(f,d,type,vol,when){
+  if(muted||!ready)return;
+  try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+  var t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||"sine";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol||.15,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}catch(e){}
+}
+function sClick(){tone(660,.08,"triangle",.12)}
+function sClink(w){tone(1760,.2,"triangle",.1,w);tone(2349,.3,"sine",.07,w+.03)}
+function sChime(){[523,659,784,1047].forEach(function(f,i){tone(f,.7,"sine",.14,i*.13)})}
+function sSoft(){tone(330,.5,"sine",.12);tone(262,.8,"sine",.1,.2)}
+function rain(n){
+  var box=document.createElement("div");box.className="coins";
+  for(var i=0;i<n;i++){var c=document.createElement("div");c.className="coin";
+    c.style.cssText="left:"+(Math.random()*96)+"%;--d:"+(1.6+Math.random()*1.6)+"s;--w:"+(Math.random()*1.2)+"s;--r:"+((Math.random()-.5)*240)+"deg;width:"+(24+Math.random()*18)+"px;height:"+(24+Math.random()*18)+"px";
+    c.innerHTML="<i></i>";box.appendChild(c)}
+  document.body.appendChild(box);
+  for(var j=0;j<14;j++)sClink(.2+j*.17+Math.random()*.08);
+  setTimeout(function(){box.remove()},4600);
+}
+function setMute(m){muted=m;$("snd").textContent=m?"Suara: mati":"Suara: nyala";try{localStorage.setItem("mizan-mute",m?"1":"0")}catch(e){}}
+$("snd").onclick=function(){setMute(!muted);sClick()};
+setMute(muted);
+go(0);
+</script>
+<script src="pwa.js"></script>
+</body>
+</html>

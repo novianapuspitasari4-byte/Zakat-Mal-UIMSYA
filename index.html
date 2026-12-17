@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zakat Mal UIMSYA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#06291b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#06291b;--leaf:#0f9444;--gold:#e0ac3c;--paper:#fbfaf4}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--paper);font:16px/1.55 Figtree,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,b{font-family:'El Messiri',Georgia,serif}
+#splash{position:fixed;inset:0;z-index:9;background:var(--paper);color:var(--night);display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;animation:out .6s 2.4s forwards;cursor:pointer}
+#splash img{width:min(56vw,230px);border-radius:50%;animation:bloom 1.3s cubic-bezier(.2,1.4,.4,1) both}
+#splash b{font-size:clamp(22px,6vw,32px);margin-top:18px}
+@keyframes bloom{from{transform:scale(.2) rotate(-25deg);opacity:0}}
+@keyframes out{to{clip-path:circle(0 at 50% 42%);visibility:hidden}}
+header{text-align:center;padding:calc(env(safe-area-inset-top) + 36px) 20px 90px;background:radial-gradient(circle at 50% 0,#135c38,var(--night) 70%)}
+.seal{width:150px;height:150px;margin:0 auto 18px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 0 0 8px #e0ac3c55,0 0 0 18px #0f944444}
+.seal img{width:150px;height:150px;border-radius:50%}
+h1{font-size:clamp(34px,8vw,60px);line-height:1.15}
+header p{max-width:34em;margin:10px auto 0;color:#cde3d6}
+button{font:600 16px Figtree,system-ui,sans-serif;background:var(--gold);color:var(--night);border:0;border-radius:40px;padding:13px 28px;margin-top:22px;cursor:pointer}
+#help{margin-top:10px;font-size:14px}
+main{background:var(--paper);color:var(--night);border-radius:50% 50% 0 0/70px 70px 0 0;margin-top:-50px;padding:56px 20px 30px}
+.wrap{max-width:860px;margin:auto}
+h2{text-align:center;font-size:26px;margin-bottom:20px}
+.menu{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.menu a{color:#fff;text-decoration:none;padding:24px;display:flex;flex-direction:column;justify-content:end;transition:transform .2s}
+.menu a:hover{transform:scale(1.02)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.menu b{font-size:26px}.menu i{font-style:normal;font-size:46px}
+.a{grid-row:span 2;background:linear-gradient(165deg,var(--leaf),#0b4d2c);border-radius:200px 200px 24px 24px;text-align:center;align-items:center;min-height:330px}
+.b{background:#135c38;border-radius:24px 90px 24px 24px}
+.c{background:var(--gold);border-radius:24px 24px 90px 24px}
+.menu .c{color:var(--night)}
+.info{margin-top:28px;border:2px dashed var(--gold);border-radius:20px;padding:20px;text-align:center}
+footer{text-align:center;font-size:13px;margin-top:24px;color:#4f6b5b}
+@media(prefers-color-scheme:dark){main,#splash{background:var(--night);color:var(--paper)}footer{color:#a9c7b6}}
+@media(max-width:560px){.menu{grid-template-columns:1fr}.a{grid-row:auto;min-height:260px}}
+@media(prefers-reduced-motion:reduce){#splash,#splash img{animation-duration:.01s}#splash{animation-delay:1.5s}}
+</style>
+</head>
+<body>
+<div id="splash"><img src="uimsya.png" alt="Lambang UIMSYA"><b>Universitas KH. Mukhtar Syafaat</b><span>Kalkulator Zakat Mal</span></div>
+<header id="home">
+  <div class="seal"><img src="uimsya.png" alt="Lambang UIMSYA"></div>
+  <h1>Zakat Mal UIMSYA</h1>
+  <p>Hitung zakat harta Anda dengan cara yang paling nyaman. Universitas KH. Mukhtar Syafaat.</p>
+  <button id="install">Pasang aplikasi</button>
+  <p id="help" role="status"></p>
+</header>
+<main><div class="wrap">
+  <h2>Mau menghitung dengan cara apa?</h2>
+  <nav class="menu">
+    <a class="a" href="zakat-mizan.html"><i>⚖️</i><b>Mizan</b><span>Empat langkah dengan timbangan, suara, dan hujan koin.</span></a>
+    <a class="b" href="zakat-chat.html"><i>💬</i><b>Tanya Zakat</b><span>Jawab lewat obrolan, terima struk hasilnya.</span></a>
+    <a class="c" href="zakat-mal.html"><i>🕌</i><b>Model Klasik</b><span>Isi sekali, lihat komposisi harta.</span></a>
+  </nav>
+  <div class="info"><b>Kapan wajib zakat mal?</b><p>Saat harta bersih mencapai nisab (setara 85 gram emas) dan sudah dimiliki satu tahun (haul). Kadarnya 2,5%.</p></div>
+  <footer>Universitas KH. Mukhtar Syafaat</footer>
+</div></main>
+<script>
+const s=document.getElementById('splash'),btn=document.getElementById('install'),help=document.getElementById('help');
+// pembuka hanya sekali per sesi
+try{if(sessionStorage.getItem('intro'))s.remove();else sessionStorage.setItem('intro','1')}catch(e){}
+s.onclick=()=>s.remove();
+let ask;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+btn.onclick=async()=>{
+  if(ask){ask.prompt();await ask.userChoice;ask=null;return}
+  help.textContent=/iphone|ipad/i.test(navigator.userAgent)?'Di Safari: ketuk tombol Bagikan, lalu "Tambah ke Layar Utama".':'Buka menu browser (Chrome atau Edge), lalu pilih "Instal aplikasi" atau "Tambahkan ke layar utama".';
+};
+if(matchMedia('(display-mode: standalone)').matches)btn.hidden=true;
+addEventListener('appinstalled',()=>{btn.hidden=true;help.textContent='Aplikasi sudah terpasang.'});
+</script>
+<script src="pwa.js"></script>
+</body>
+</html>

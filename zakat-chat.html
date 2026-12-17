@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tanya Zakat – Asisten Hitung Zakat Mal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfaf4;--card:#fff;--ink:#06291b;--muted:#4f6b5b;--y:#e0ac3c;--g:#7fcf9f;--p:#f4dc9c;--b:#cde8d6;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root{--paper:#06291b;--card:#0d3a28;--ink:#fbfaf4;--muted:#a9c7b6}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:500;
+  background:var(--paper) radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1.2px,transparent 1.3px) 0 0/22px 22px}
+.app{max-width:640px;margin:0 auto;padding:16px 16px calc(170px + env(safe-area-inset-bottom,0px))}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px}
+.av{width:46px;height:46px;border-radius:50%;background:var(--p);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;font-size:22px;flex:none;color:#06291b}
+.logo b{font-size:22px;line-height:1;display:block}.logo small{color:var(--muted);font-family:"Space Mono",monospace;font-size:11px}
+.sbtn{border:3px solid var(--ink);background:var(--b);color:#06291b;border-radius:12px;padding:6px 12px;font:700 12px inherit;font-family:inherit;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.sbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.prog{height:14px;border:3px solid var(--ink);border-radius:99px;background:var(--card);overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--g) 0 10px,#5fba84 10px 20px);transition:width .5s}
+
+.chat{display:flex;flex-direction:column;gap:14px}
+.m{display:flex;gap:10px;align-items:flex-end;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+.m.me{justify-content:flex-end}
+.m .av{width:34px;height:34px;font-size:16px;box-shadow:2px 2px 0 var(--ink);border-width:2px}
+.bub{max-width:82%;padding:12px 16px;border:3px solid var(--ink);border-radius:20px 20px 20px 4px;background:var(--card);box-shadow:4px 4px 0 var(--ink);line-height:1.4}
+.me .bub{border-radius:20px 20px 4px 20px;background:var(--y);color:#06291b;font-weight:700;font-family:"Space Mono",monospace}
+.typing{display:flex;gap:5px;padding:14px 18px}
+.typing span{width:9px;height:9px;border-radius:50%;background:var(--ink);animation:bn 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bn{0%,60%,100%{transform:none}30%{transform:translateY(-7px)}}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:3px solid var(--ink);padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+.bar>div{max-width:640px;margin:0 auto}
+.bar.off{transform:translateY(120%);transition:.3s}
+.hint{font-family:"Space Mono",monospace;font-size:12px;color:var(--muted);margin:0 0 8px;min-height:16px}
+.in{display:flex;gap:10px}
+.fld{flex:1;display:flex;align-items:center;border:3px solid var(--ink);border-radius:14px;background:var(--card);box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.fld i{font-style:normal;font-weight:700;background:var(--y);color:#06291b;padding:0 12px;align-self:stretch;display:grid;place-items:center;border-right:3px solid var(--ink);font-family:"Space Mono",monospace}
+.fld input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:700 20px inherit;font-family:"Space Mono",monospace;padding:12px;text-align:right;outline:0}
+.go{border:3px solid var(--ink);background:var(--g);color:#06291b;border-radius:14px;padding:0 20px;font:700 16px inherit;font-family:inherit;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.go:active,.chip:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.chips{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.chip{border:3px solid var(--ink);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;font:700 14px inherit;font-family:inherit;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.chip.y{background:var(--g);color:#06291b}.chip.n{background:var(--p);color:#06291b}
+
+/* struk */
+.rc{position:relative;background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:24px 22px 28px;font-family:"Space Mono",monospace;font-size:13px;animation:pop .5s cubic-bezier(.2,1.4,.4,1);margin:6px 0 20px}
+.rc::after{content:"";position:absolute;left:-3px;right:-3px;bottom:-13px;height:13px;background:conic-gradient(from -45deg at bottom,transparent 90deg,var(--card) 0) 0 0/20px 13px repeat-x;filter:drop-shadow(0 3px 0 var(--ink))}
+.rc h3{text-align:center;font-family:"Space Grotesk",sans-serif;font-size:22px;margin:0}
+.rc .c{text-align:center;color:var(--muted);font-size:11px;margin:2px 0 12px}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.ln span:last-child{text-align:right;font-weight:700}
+.dash{border:0;border-top:2px dashed var(--ink);margin:10px 0;opacity:.7}
+.tot{font-size:15px}
+.zk{font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,9vw,44px);font-weight:700;text-align:right;margin:2px 0 0}
+.stamp{position:absolute;right:14px;top:62px;transform:rotate(-14deg);border:4px solid;border-radius:10px;padding:6px 12px;font:700 20px/1.05 "Space Grotesk",sans-serif;text-align:center;letter-spacing:.06em;animation:st .5s .5s cubic-bezier(.3,1.6,.5,1) both;background:var(--card)}
+.stamp.ok{color:#0f9444;border-color:#0f9444}.stamp.no{color:#b07d12;border-color:#b07d12}
+@keyframes st{from{opacity:0;transform:rotate(-14deg) scale(3)}to{opacity:.95;transform:rotate(-14deg) scale(1)}}
+.note{font-size:11px;color:var(--muted);margin-top:12px;text-align:center}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.acts .chip{flex:1}
+
+.coins{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.coin{position:absolute;top:-60px;perspective:220px;animation:fall var(--d) cubic-bezier(.35,.05,.6,1) var(--w) forwards}
+.coin i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6bd,#e0ac3c 55%,#9a7420);border:3px solid #06291b;animation:spin .7s linear infinite}
+@keyframes fall{to{transform:translateY(calc(100vh + 120px)) rotate(var(--r))}}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.head .logo{margin-left:54px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#06291b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+</head>
+<body>
+<div class="app">
+  <div class="head">
+    <div class="logo"><div class="av">🌙</div><div><b>Tanya Zakat</b><small>asisten hitung zakat mal</small></div></div>
+    <button class="sbtn" id="snd" type="button">Suara: nyala</button>
+  </div>
+  <div class="prog"><i id="prog"></i></div>
+  <div class="chat" id="chat"></div>
+</div>
+
+<div class="bar off" id="bar"><div>
+  <p class="hint" id="hint"></p>
+  <div id="inwrap" class="in">
+    <label class="fld"><i id="unit">Rp</i><input id="inp" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+    <button class="go" id="send" type="button">Kirim</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</div></div>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+var LBL={tunai:"Uang tunai",tabungan:"Tabungan/deposito",emas:"Emas & perak",investasi:"Investasi",piutang:"Piutang lancar",dagang:"Aset dagang",lainnya:"Harta lain"};
+var Q=[
+ {id:"harga",t:"Assalamualaikum! 👋 Saya asisten hitung zakat mal. Pertama, berapa harga emas per gram hari ini?",u:"Rp",h:"Cek harga terbaru, mis. di situs Antam",need:1},
+ {id:"tunai",t:"Berapa uang tunai yang Anda simpan?",u:"Rp"},
+ {id:"tabungan",t:"Berapa total saldo tabungan dan deposito?",u:"Rp"},
+ {id:"emas",t:"Punya emas atau perak simpanan? Tulis dalam gram.",u:"gram",dec:1,h:"Contoh: 25 atau 12,5"},
+ {id:"investasi",t:"Berapa nilai saham, reksadana, atau kripto saat ini?",u:"Rp"},
+ {id:"piutang",t:"Ada piutang yang pasti akan dibayar kembali?",u:"Rp"},
+ {id:"dagang",t:"Kalau berdagang, berapa nilai stok barang Anda?",u:"Rp"},
+ {id:"lainnya",t:"Ada harta produktif lain, seperti hasil usaha atau sewa?",u:"Rp"},
+ {id:"hutang",t:"Terakhir soal hutang. Berapa yang jatuh tempo dan harus dibayar dalam waktu dekat?",u:"Rp"}
+];
+var A={},qi=0,haul=true,busy=false;
+
+function rp(n){return "Rp "+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+function parse(v){var n=parseFloat(String(v).replace(/\./g,"").replace(",","."));return isNaN(n)||n<0?0:n}
+function fmt(el,dec){
+  var re=dec?/[\d,]/g:/\d/g,v=el.value,pos=el.selectionStart||0,before=(v.slice(0,pos).match(re)||[]).length;
+  var clean=v.replace(dec?/[^\d,]/g:/[^\d]/g,"");
+  if(dec){var k=clean.indexOf(",");if(k>-1)clean=clean.slice(0,k+1)+clean.slice(k+1).replace(/,/g,"")}
+  var p=clean.split(","),a=p[0].replace(/^0+(?=\d)/,"").replace(/\B(?=(\d{3})+(?!\d))/g,".");
+  var out=p.length>1?a+","+p[1]:a;el.value=out;
+  var c=0,i=0;for(;i<out.length&&c<before;i++){if(dec?/[\d,]/.test(out[i]):/\d/.test(out[i]))c++}
+  try{el.setSelectionRange(i,i)}catch(e){}
+}
+
+/* suara */
+var AC=null,muted=false,ready=false;
+["pointerdown","keydown"].forEach(function(ev){addEventListener(ev,function(){ready=true},{once:true})});
+function tone(f,d,type,vol,when){
+  if(muted||!ready)return;
+  try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+  var t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||"sine";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol||.15,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}catch(e){}
+}
+function sPop(){tone(520,.07,"square",.05);tone(780,.09,"square",.04,.05)}
+function sSend(){tone(880,.09,"triangle",.12)}
+function sThud(){tone(110,.3,"square",.14);tone(70,.4,"sine",.18)}
+function sChime(){[523,659,784,1047].forEach(function(f,i){tone(f,.7,"sine",.14,i*.13)})}
+function sClink(w){tone(1760,.2,"triangle",.1,w);tone(2349,.3,"sine",.07,w+.03)}
+function rain(n){
+  var box=document.createElement("div");box.className="coins";
+  for(var i=0;i<n;i++){var c=document.createElement("div"),s=24+Math.random()*18;c.className="coin";
+    c.style.cssText="left:"+(Math.random()*96)+"%;--d:"+(1.6+Math.random()*1.6)+"s;--w:"+(Math.random()*1.2)+"s;--r:"+((Math.random()-.5)*240)+"deg;width:"+s+"px;height:"+s+"px";
+    c.innerHTML="<i></i>";box.appendChild(c)}
+  document.body.appendChild(box);
+  for(var j=0;j<14;j++)sClink(.2+j*.17+Math.random()*.08);
+  setTimeout(function(){box.remove()},4600);
+}
+$("snd").onclick=function(){muted=!muted;this.textContent=muted?"Suara: mati":"Suara: nyala";sSend()};
+
+/* chat */
+var chat=$("chat");
+function down(){setTimeout(function(){window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})},60)}
+function addMe(t){var d=document.createElement("div");d.className="m me";d.innerHTML='<div class="bub"></div>';d.firstChild.textContent=t;chat.appendChild(d);down()}
+function bot(t,cb){
+  var d=document.createElement("div");d.className="m";d.innerHTML='<div class="av">🌙</div><div class="bub typing"><span></span><span></span><span></span></div>';
+  chat.appendChild(d);down();
+  setTimeout(function(){var b=d.querySelector(".bub");b.className="bub";b.textContent=t;sPop();down();if(cb)setTimeout(cb,250)},650);
+}
+function bar(on){$("bar").classList.toggle("off",!on)}
+function progress(){$("prog").style.width=Math.min(100,qi/(Q.length+1)*100)+"%"}
+
+function ask(){
+  progress();
+  if(qi>=Q.length){return askHaul()}
+  var q=Q[qi];
+  bot(q.t,function(){
+    $("unit").textContent=q.u;$("inp").value="";$("inp").dataset.dec=q.dec?1:0;
+    $("hint").textContent=q.h||"";$("inwrap").style.display="flex";
+    $("chips").innerHTML=q.need?"":'<button class="chip" id="skip" type="button">Tidak ada</button>';
+    if(!q.need)$("skip").onclick=function(){submit(true)};
+    bar(true);busy=false;$("inp").focus({preventScroll:true});
+  });
+}
+function submit(skip){
+  if(busy)return;var q=Q[qi],v=skip?0:parse($("inp").value);
+  if(q.need&&v<=0){$("hint").textContent="Harga emas wajib diisi untuk menghitung nisab.";$("inp").focus();return}
+  busy=true;sSend();bar(false);
+  A[q.id]=v;
+  addMe(v>0?(q.u==="gram"?$("inp").value+" gram":rp(v)):"Tidak ada");
+  qi++;ask();
+}
+function askHaul(){
+  progress();
+  bot("Satu lagi: apakah semua harta tadi sudah Anda miliki penuh selama 1 tahun (haul)?",function(){
+    $("hint").textContent="";$("inwrap").style.display="none";
+    $("chips").innerHTML='<button class="chip y" data-h="1" type="button">Ya, sudah 1 tahun</button><button class="chip n" data-h="0" type="button">Belum</button>';
+    $("chips").onclick=function(e){var b=e.target.closest("[data-h]");if(!b)return;sSend();haul=b.dataset.h==="1";$("chips").onclick=null;bar(false);addMe(haul?"Ya, sudah 1 tahun":"Belum");finish()};
+    bar(true);
+  });
+}
+function finish(){
+  $("prog").style.width="100%";
+  bot("Terima kasih! Saya hitung dulu ya… ⚖️",function(){setTimeout(receipt,700)});
+}
+var LAST=null;
+function receipt(){
+  var h=A.harga,total=0,rows="";
+  Object.keys(LBL).forEach(function(k){var v=A[k]||0;if(v<=0)return;var r=k==="emas"?v*h:v;total+=r;
+    rows+='<div class="ln"><span>'+LBL[k]+(k==="emas"?" ("+v+" g)":"")+'</span><span>'+rp(r)+'</span></div>'});
+  if(!rows)rows='<div class="ln"><span>(tidak ada harta)</span><span>Rp 0</span></div>';
+  var hutang=A.hutang||0,bersih=total-hutang,nisab=85*h,wajib=haul&&bersih>=nisab,zakat=wajib?bersih*0.025:0;
+  LAST={h:h,total:total,hutang:hutang,bersih:bersih,nisab:nisab,haul:haul,wajib:wajib,zakat:zakat};
+  var why=!haul?"Belum haul 1 tahun, jadi belum wajib.":bersih<nisab?"Harta bersih di bawah nisab, belum wajib zakat.":"Harta bersih mencapai nisab dan haul.";
+  var d=document.createElement("div");
+  d.innerHTML='<div class="rc"><div class="stamp '+(wajib?"ok":"no")+'">'+(wajib?"WAJIB<br>ZAKAT":"BELUM<br>WAJIB")+'</div>'+
+   '<h3>STRUK ZAKAT MAL</h3><div class="c">'+new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})+' | emas '+rp(h)+'/g</div><hr class="dash">'+rows+
+   '<hr class="dash"><div class="ln"><span>Total harta</span><span>'+rp(total)+'</span></div><div class="ln"><span>Hutang</span><span>- '+rp(hutang)+'</span></div>'+
+   '<div class="ln tot"><span>Harta bersih</span><span>'+rp(bersih)+'</span></div><div class="ln"><span>Nisab (85 g)</span><span>'+rp(nisab)+'</span></div>'+
+   '<div class="ln"><span>Haul 1 tahun</span><span>'+(haul?"Ya":"Belum")+'</span></div><hr class="dash">'+
+   '<div class="ln"><span>ZAKAT 2,5%</span><span></span></div><div class="zk">'+rp(zakat)+'</div><div class="note">'+why+'<br>Perkiraan. Konsultasikan dengan amil atau ulama setempat.</div>'+
+   '<div class="acts"><button class="chip y" id="cp" type="button">Salin struk</button><button class="chip" id="rs" type="button">Hitung ulang</button></div></div>';
+  chat.appendChild(d.firstChild);down();
+  setTimeout(sThud,550);
+  if(wajib){setTimeout(function(){rain(34);sChime()},900)}
+  $("cp").onclick=copy;$("rs").onclick=restart;
+}
+function copy(){
+  var d=LAST,t="STRUK ZAKAT MAL\nHarga emas/gram: "+rp(d.h)+"\nTotal harta: "+rp(d.total)+"\nHutang: "+rp(d.hutang)+"\nHarta bersih: "+rp(d.bersih)+"\nNisab (85 g): "+rp(d.nisab)+"\nHaul: "+(d.haul?"Ya":"Belum")+"\nStatus: "+(d.wajib?"WAJIB ZAKAT":"Belum wajib")+"\nZAKAT 2,5%: "+rp(d.zakat);
+  function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();$("cp").textContent="Tersalin!"}
+  try{navigator.clipboard.writeText(t).then(function(){$("cp").textContent="Tersalin!"},fb)}catch(e){fb()}
+}
+function restart(){chat.innerHTML="";A={};qi=0;haul=true;busy=false;progress();ask()}
+
+$("inp").addEventListener("input",function(){fmt(this,this.dataset.dec==="1")});
+$("inp").addEventListener("keydown",function(e){if(e.key==="Enter")submit(false)});
+$("send").onclick=function(){submit(false)};
+ask();
+</script>
+<script src="pwa.js"></script>
+</body>
+</html>

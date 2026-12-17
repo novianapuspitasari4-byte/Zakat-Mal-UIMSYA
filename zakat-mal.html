@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalkulator Zakat Mal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf4;--surface:#fff;--ink:#06291b;--muted:#4f6b5b;--line:#dfe7da;
+  --accent:#0b6b3a;--soft:#e8f2e9;--gold:#e0ac3c;--shadow:0 10px 30px rgba(6,41,27,.10);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#06291b;--surface:#0d3a28;--ink:#fbfaf4;--muted:#a9c7b6;--line:#1f5640;--accent:#4cc98a;--soft:#124a33;--shadow:0 10px 30px rgba(0,0,0,.35);}}
+:root[data-theme="dark"]{--bg:#06291b;--surface:#0d3a28;--ink:#fbfaf4;--muted:#a9c7b6;--line:#1f5640;--accent:#4cc98a;--soft:#124a33;--shadow:0 10px 30px rgba(0,0,0,.35);}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+.serif{font-family:Fraunces,Georgia,"Times New Roman",serif}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 20px 110px;
+  background:radial-gradient(900px 400px at 85% -10%,rgba(224,172,60,.35),transparent 60%),linear-gradient(135deg,#06291b,#135c38);}
+.hero::before{content:"";position:absolute;inset:0;opacity:.9;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect x='16' y='16' width='32' height='32' fill='none' stroke='white' stroke-opacity='.08'/%3E%3Crect x='16' y='16' width='32' height='32' fill='none' stroke='white' stroke-opacity='.08' transform='rotate(45 32 32)'/%3E%3C/svg%3E");}
+.wrap{position:relative;max-width:1100px;margin:0 auto}
+.crescent{position:absolute;right:-10px;top:-18px;width:150px;opacity:.95}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(224,172,60,.5);padding:5px 12px;border-radius:99px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(34px,6vw,60px);line-height:1.05;margin:18px 0 14px;max-width:14em}
+h1 em{color:var(--gold);font-weight:500}
+.hero p{max-width:34em;color:#cfe6d9;font-size:17px;margin:0 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:9px 16px;border-radius:14px;font-size:14px}
+.chip b{color:var(--gold);font-size:18px;margin-right:6px}
+.theme{position:absolute;right:0;top:0;z-index:2;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;border-radius:99px;padding:8px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer}
+
+/* KALKULATOR */
+main{max-width:1100px;margin:-70px auto 0;padding:0 16px 40px;position:relative}
+.grid{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:920px){.grid{grid-template-columns:1.3fr .8fr;align-items:start}.res{position:sticky;top:18px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.step{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--gold);color:#1d2a10}
+.step h2{margin:0;font-family:Fraunces,Georgia,serif;font-size:22px}
+.sub{margin:0 0 14px 46px;color:var(--muted);font-size:13px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 0;border-top:1px dashed var(--line)}
+.row:first-of-type{border-top:0}
+.ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--c) 18%,transparent);flex:none}
+.lb{flex:1 1 150px;font-weight:600;font-size:15px}
+.lb small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.inp{display:flex;align-items:center;flex:1 1 200px;max-width:100%;border:1.5px solid var(--line);border-radius:13px;background:var(--bg);transition:.15s;overflow:hidden}
+.inp:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.inp i{font-style:normal;font-weight:700;font-size:13px;color:var(--accent);background:var(--soft);padding:0 12px;align-self:stretch;display:grid;place-items:center}
+.inp input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:600 16px inherit;font-family:inherit;text-align:right;padding:12px 14px;outline:0}
+.sw{display:flex;align-items:center;gap:14px;cursor:pointer;padding-top:6px}
+.sw input{display:none}
+.sw .t{width:52px;height:30px;border-radius:99px;background:var(--line);position:relative;transition:.2s;flex:none}
+.sw .t::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.sw input:checked+.t{background:var(--accent)}
+.sw input:checked+.t::after{left:25px}
+.sw span.l{font-weight:600}
+
+/* HASIL */
+.res{background:linear-gradient(160deg,#06291b,#135c38);color:#fff;border-radius:26px;padding:26px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.res::after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(224,172,60,.14)}
+.res>*{position:relative;z-index:1}
+.ringwrap{position:relative;width:150px;height:150px;margin:0 auto 10px}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.trk{fill:none;stroke:rgba(255,255,255,.14);stroke-width:10}
+.arc{fill:none;stroke:var(--gold);stroke-width:10;stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1)}
+.rc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.rc b{font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1}
+.rc span{font-size:11px;color:#bfe3cc}
+.lab{text-align:center;margin:8px 0 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#bfe3cc;font-weight:700}
+.big{text-align:center;font-family:Fraunces,Georgia,serif;font-size:clamp(30px,5vw,40px);color:var(--gold);margin:4px 0 12px;word-break:break-word}
+.pill{text-align:center;font-size:13px;font-weight:700;padding:9px 14px;border-radius:12px;margin-bottom:18px}
+.pill.ok{background:#d1f0df;color:#0b4a30}.pill.warn{background:#fff0c2;color:#6b4f00}.pill.err{background:#fbd5d8;color:#7a1a22}
+.sum{margin:0 0 16px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
+.sum dt{color:#bfe3cc}.sum dd{margin:0;font-weight:700}
+.comp .bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.12)}
+.comp .bar span{transition:width .5s}
+.comp ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#d6ecde}
+.comp li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+.acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{flex:1;border:0;border-radius:13px;padding:12px 16px;font:700 14px inherit;font-family:inherit;cursor:pointer;transition:.15s}
+.btn.p{background:var(--gold);color:#1d2a10}.btn.p:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.g{background:rgba(255,255,255,.12);color:#fff}.btn.g:hover{background:rgba(255,255,255,.2)}
+
+/* INFO */
+.info{max-width:1100px;margin:10px auto 0;padding:0 16px 50px}
+.info h2{font-family:Fraunces,Georgia,serif;font-size:30px;margin:0 0 6px}
+.info>p{color:var(--muted);margin:0 0 20px}
+.cards3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:26px}
+.k{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.k:nth-child(1){border-top:5px solid var(--gold)}.k:nth-child(2){border-top:5px solid var(--accent)}.k:nth-child(3){border-top:5px solid #0f74bc}
+.k b{display:block;font-family:Fraunces,Georgia,serif;font-size:42px;line-height:1;margin-bottom:8px}
+.k span{color:var(--muted);font-size:14px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--muted);font-size:14px}
+.note{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 30px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#0b6b3a;color:#fff;padding:11px 20px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:10}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hero{padding-top:72px}.theme{top:-56px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#06291b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <button class="theme" id="theme" type="button">Mode gelap</button>
+    <svg class="crescent" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="m"><rect width="100" height="100" fill="#fff"/><circle cx="64" cy="40" r="34" fill="#000"/></mask></defs><circle cx="50" cy="50" r="38" fill="#e0ac3c" mask="url(#m)"/></svg>
+    <span class="eyebrow">Zakat Mal</span>
+    <h1>Bersihkan harta, <em>bagikan berkah.</em></h1>
+    <p>Hitung kewajiban zakat harta Anda dalam hitungan detik. Isi data di bawah, hasilnya langsung muncul.</p>
+    <div class="chips">
+      <div class="chip"><b>85 g</b>nisab emas</div>
+      <div class="chip"><b>1 th</b>haul</div>
+      <div class="chip"><b>2,5%</b>kadar zakat</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid">
+    <section>
+      <div class="card">
+        <div class="step"><span class="num">1</span><h2>Harga emas hari ini</h2></div>
+        <p class="sub">Dipakai untuk menentukan nisab. Cek harga terbaru, misalnya di situs Antam.</p>
+        <div id="gold"></div>
+      </div>
+      <div class="card">
+        <div class="step"><span class="num">2</span><h2>Harta yang dimiliki</h2></div>
+        <p class="sub">Isi yang ada saja, sisanya boleh kosong.</p>
+        <div id="harta"></div>
+      </div>
+      <div class="card">
+        <div class="step"><span class="num">3</span><h2>Pengurang &amp; haul</h2></div>
+        <p class="sub">Hutang yang jatuh tempo dikurangkan dari total harta.</p>
+        <div id="kurang"></div>
+        <label class="sw"><input type="checkbox" id="haul" checked><span class="t"></span><span class="l">Harta sudah dimiliki penuh selama 1 tahun</span></label>
+      </div>
+    </section>
+
+    <aside class="res">
+      <div class="ringwrap">
+        <svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="54"/><circle class="arc" id="arc" cx="60" cy="60" r="54"/></svg>
+        <div class="rc"><b id="pct">0%</b><span>dari nisab</span></div>
+      </div>
+      <p class="lab">Zakat yang harus dibayar</p>
+      <div class="big" id="zakat">Rp 0</div>
+      <div class="pill warn" id="pill">Isi harga emas untuk menentukan nisab.</div>
+      <dl class="sum">
+        <div><dt>Total harta</dt><dd id="s_total">Rp 0</dd></div>
+        <div><dt>Hutang</dt><dd id="s_hutang">Rp 0</dd></div>
+        <div><dt>Harta bersih</dt><dd id="s_bersih">Rp 0</dd></div>
+        <div><dt>Nisab</dt><dd id="s_nisab">-</dd></div>
+      </dl>
+      <div class="comp"><div class="bar" id="bar"></div><ul id="leg"></ul></div>
+      <div class="acts">
+        <button class="btn p" id="copy" type="button">Salin ringkasan</button>
+        <button class="btn g" id="reset" type="button">Reset</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<section class="info">
+  <h2>Ketentuan singkat zakat mal</h2>
+  <p>Tiga hal yang menentukan apakah harta Anda wajib dizakati.</p>
+  <div class="cards3">
+    <div class="k"><b>85 g</b><span>Nisab: batas minimal harta, setara 85 gram emas murni.</span></div>
+    <div class="k"><b>1 tahun</b><span>Haul: harta dimiliki penuh dan tetap di atas nisab selama satu tahun hijriah.</span></div>
+    <div class="k"><b>2,5%</b><span>Kadar: zakat dikeluarkan sebesar 2,5% dari harta bersih.</span></div>
+  </div>
+  <details><summary>Harta apa saja yang dihitung?</summary><p>Uang tunai, tabungan, deposito, emas dan perak simpanan, saham atau investasi, piutang yang pasti dibayar, serta aset perdagangan. Rumah yang ditinggali dan kendaraan pribadi umumnya tidak dihitung.</p></details>
+  <details><summary>Hutang apa yang boleh dikurangkan?</summary><p>Hutang yang jatuh tempo dan harus dibayar dalam waktu dekat. Cicilan jangka panjang yang belum jatuh tempo biasanya hanya dihitung bagian yang jatuh tempo tahun ini.</p></details>
+  <details><summary>Bagaimana jika harta belum mencapai nisab?</summary><p>Belum wajib zakat mal. Anda tetap sangat dianjurkan bersedekah semampunya.</p></details>
+</section>
+<p class="note">Hasil berupa perkiraan. Untuk kasus khusus, konsultasikan dengan amil atau ulama setempat.</p>
+<div class="toast" id="toast"></div>
+
+<script>
+var NISAB_GRAM=85, TARIF=0.025;
+var HARTA=[
+ {id:"tunai",l:"Uang tunai",h:"Di dompet atau di rumah",i:"💵",u:"Rp",c:"#0f9444"},
+ {id:"tabungan",l:"Tabungan / deposito",h:"Saldo rekening",i:"🏦",u:"Rp",c:"#0f74bc"},
+ {id:"emas",l:"Emas & perak",h:"Dalam gram, dinilai dengan harga emas",i:"🪙",u:"gram",c:"#e0ac3c"},
+ {id:"investasi",l:"Saham / investasi",h:"Saham, reksadana, kripto",i:"📈",u:"Rp",c:"#6cc592"},
+ {id:"piutang",l:"Piutang lancar",h:"Yang pasti akan dibayar",i:"🤝",u:"Rp",c:"#5aa9dd"},
+ {id:"dagang",l:"Aset perdagangan",h:"Stok barang dagangan",i:"🛍️",u:"Rp",c:"#c9573f"},
+ {id:"lainnya",l:"Harta produktif lain",h:"Hasil usaha, sewa, dll.",i:"🌾",u:"Rp",c:"#9a7420"}
+];
+function row(f){
+  return '<label class="row"><span class="ic" style="--c:'+(f.c||"#0f9444")+'">'+f.i+'</span>'+
+  '<span class="lb">'+f.l+(f.h?'<small>'+f.h+'</small>':'')+'</span>'+
+  '<span class="inp"><i>'+f.u+'</i><input inputmode="decimal" autocomplete="off" placeholder="0" id="f_'+f.id+'" data-dec="'+(f.u==="gram"?1:0)+'"></span></label>';
+}
+document.getElementById("gold").innerHTML=row({id:"harga",l:"Harga emas per gram",h:"",i:"✨",u:"Rp",c:"#e0ac3c"});
+document.getElementById("harta").innerHTML=HARTA.map(row).join("");
+document.getElementById("kurang").innerHTML=row({id:"hutang",l:"Hutang jatuh tempo",h:"Dikurangkan dari total harta",i:"📉",u:"Rp",c:"#c9573f"});
+
+var $=function(id){return document.getElementById(id)};
+function rp(n){return "Rp "+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+function num(id){var v=$("f_"+id).value.replace(/\./g,"").replace(",",".");var n=parseFloat(v);return isNaN(n)||n<0?0:n}
+
+function fmt(el){
+  var dec=el.dataset.dec==="1", re=dec?/[\d,]/g:/\d/g;
+  var v=el.value, pos=el.selectionStart||0, before=(v.slice(0,pos).match(re)||[]).length;
+  var clean=v.replace(dec?/[^\d,]/g:/[^\d]/g,"");
+  if(dec){var k=clean.indexOf(",");if(k>-1)clean=clean.slice(0,k+1)+clean.slice(k+1).replace(/,/g,"")}
+  var p=clean.split(","), a=p[0].replace(/^0+(?=\d)/,"").replace(/\B(?=(\d{3})+(?!\d))/g,".");
+  var out=p.length>1?a+","+p[1]:a;
+  el.value=out;
+  var c=0,i=0;for(;i<out.length&&c<before;i++){if(dec?/[\d,]/.test(out[i]):/\d/.test(out[i]))c++}
+  try{el.setSelectionRange(i,i)}catch(e){}
+}
+
+var shown=0,raf;
+function animate(to){
+  cancelAnimationFrame(raf);var from=shown,t0=performance.now();
+  (function s(t){var p=Math.min((t-t0)/500,1),e=1-Math.pow(1-p,3);shown=from+(to-from)*e;$("zakat").textContent=rp(shown);if(p<1)raf=requestAnimationFrame(s)})(t0);
+}
+var last=null;
+function update(){
+  var harga=num("harga"),hutang=num("hutang"),haul=$("haul").checked,total=0,parts=[];
+  HARTA.forEach(function(f){var v=num(f.id),r=f.u==="gram"?v*harga:v;total+=r;if(r>0)parts.push({l:f.l,v:r,c:f.c})});
+  var bersih=total-hutang,nisab=NISAB_GRAM*harga,wajib=haul&&harga>0&&bersih>=nisab,zakat=wajib?bersih*TARIF:0;
+  var persen=nisab>0?Math.max(bersih,0)/nisab*100:0;
+  last={harga:harga,total:total,hutang:hutang,bersih:bersih,nisab:nisab,haul:haul,wajib:wajib,zakat:zakat,parts:parts};
+  $("s_total").textContent=rp(total);$("s_hutang").textContent=rp(hutang);$("s_bersih").textContent=rp(bersih);
+  $("s_nisab").textContent=harga>0?rp(nisab):"-";
+  $("pct").textContent=Math.round(persen)+"%";
+  $("arc").style.strokeDashoffset=339.3*(1-Math.min(persen,100)/100);
+  animate(zakat);
+  var m,c="warn";
+  if(harga<=0)m="Isi harga emas untuk menentukan nisab.";
+  else if(!haul)m="Belum wajib: harta belum mencapai haul 1 tahun.";
+  else if(bersih<nisab)m="Belum wajib zakat: harta bersih di bawah nisab.";
+  else{m="Wajib zakat: harta mencapai nisab dan haul.";c="ok"}
+  $("pill").className="pill "+c;$("pill").textContent=m;
+  $("bar").innerHTML=parts.map(function(p){return '<span style="width:'+(p.v/total*100)+'%;background:'+p.c+'"></span>'}).join("");
+  $("leg").innerHTML=parts.map(function(p){return '<li style="--c:'+p.c+'">'+p.l+' '+Math.round(p.v/total*100)+'%</li>'}).join("");
+}
+document.addEventListener("input",function(e){if(e.target.matches(".inp input")){fmt(e.target);update()}});
+$("haul").addEventListener("change",update);
+
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("on");setTimeout(function(){el.classList.remove("on")},1800)}
+$("copy").addEventListener("click",function(){
+  var d=last,t="PERHITUNGAN ZAKAT MAL\nHarga emas/gram: "+rp(d.harga)+"\nTotal harta: "+rp(d.total)+"\nHutang: "+rp(d.hutang)+"\nHarta bersih: "+rp(d.bersih)+"\nNisab (85 g emas): "+rp(d.nisab)+"\nHaul 1 tahun: "+(d.haul?"Ya":"Belum")+"\nStatus: "+(d.wajib?"WAJIB ZAKAT":"Belum wajib zakat")+"\nZAKAT (2,5%): "+rp(d.zakat);
+  function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();toast("Ringkasan disalin")}
+  try{navigator.clipboard.writeText(t).then(function(){toast("Ringkasan disalin")},fb)}catch(e){fb()}
+});
+$("reset").addEventListener("click",function(){document.querySelectorAll(".inp input").forEach(function(i){i.value=""});$("haul").checked=true;update()});
+
+/* tema */
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);$("theme").textContent=t==="dark"?"Mode terang":"Mode gelap";try{localStorage.setItem("zm-theme",t)}catch(e){}}
+(function(){var t=null;try{t=localStorage.getItem("zm-theme")}catch(e){}
+  if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";
+  if(t)setTheme(t)})();
+$("theme").addEventListener("click",function(){var dark=document.documentElement.getAttribute("data-theme")==="dark"||(!document.documentElement.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);setTheme(dark?"light":"dark")});
+update();
+</script>
+<script src="pwa.js"></script>
+</body>
+</html>
